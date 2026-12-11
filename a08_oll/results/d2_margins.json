@@ -1,0 +1,676 @@
+{
+  "units": {
+    "aggregation": "mean over the 2,000 scoring transitions",
+    "dimensions": "summed over D=64 dimensions",
+    "per_transition_value": "negative log-density of one transition (summed over D=64)",
+    "t9_attribution_line": "t9_attribution.py:111  float(nll.mean()) -> mean over batch",
+    "lens_line": "lens.py:88-99  raw_nll returns per-transition tensor (B,); 0.5 * per_dim.sum(-1) -> summed over D=64",
+    "conclusion": "stored 'mixed' NLL is a per-transition MEAN (over 2,000 transitions), each transition summed over D=64 dimensions"
+  },
+  "n_transitions": 2000,
+  "delta": 10.0,
+  "tie_threshold": 0.01,
+  "accepted": {
+    "C4": [
+      "HL"
+    ],
+    "C5": [
+      "HP",
+      "HLP"
+    ],
+    "C7": [
+      "HP",
+      "HLP"
+    ],
+    "C12": [
+      "HP",
+      "HLP"
+    ]
+  },
+  "strict": {
+    "C5": "HL",
+    "C7": "HLP",
+    "C12": "HP"
+  },
+  "conditions": {
+    "C1": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 22.55712127685547,
+          "gap_total": 45114.24255371094,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 26.211753845214844,
+          "gap_total": 52423.50769042969,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 13.742294311523438,
+          "gap_total": 27484.588623046875,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 13.032539367675781,
+          "gap_total": 26065.078735351562,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 2.4722442626953125,
+          "gap_total": 4944.488525390625,
+          "n10": 5
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 32.625205993652344,
+          "gap_total": 65250.41198730469,
+          "n10": 1
+        }
+      ],
+      "gap_per_transition": {
+        "min": 2.4722442626953125,
+        "median": 18.149707794189453,
+        "max": 32.625205993652344
+      },
+      "n10_median": 1,
+      "effectively_tied": false
+    },
+    "C2": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 2.5830841064453125,
+          "gap_total": 5166.168212890625,
+          "n10": 4
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 0.137969970703125,
+          "gap_total": 275.93994140625,
+          "n10": 73
+        },
+        {
+          "seed": 2,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 4.411705017089844,
+          "gap_total": 8823.410034179688,
+          "n10": 3
+        },
+        {
+          "seed": 3,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 1.7979888916015625,
+          "gap_total": 3595.977783203125,
+          "n10": 6
+        },
+        {
+          "seed": 4,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 3.1158370971679688,
+          "gap_total": 6231.6741943359375,
+          "n10": 4
+        },
+        {
+          "seed": 5,
+          "winner": "HL",
+          "runner_up": "HP",
+          "gap_per_transition": 6.100860595703125,
+          "gap_total": 12201.72119140625,
+          "n10": 2
+        }
+      ],
+      "gap_per_transition": {
+        "min": 0.137969970703125,
+        "median": 2.8494606018066406,
+        "max": 6.100860595703125
+      },
+      "n10_median": 4,
+      "effectively_tied": false
+    },
+    "C4": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 13.9180908203125,
+          "gap_total": 27836.181640625,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 8.759117126464844,
+          "gap_total": 17518.234252929688,
+          "n10": 2
+        },
+        {
+          "seed": 2,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 5.451446533203125,
+          "gap_total": 10902.89306640625,
+          "n10": 2
+        },
+        {
+          "seed": 3,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 16.340957641601562,
+          "gap_total": 32681.915283203125,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HL",
+          "runner_up": "HP",
+          "gap_per_transition": 28.1065673828125,
+          "gap_total": 56213.134765625,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HL",
+          "runner_up": "HLP",
+          "gap_per_transition": 8.589279174804688,
+          "gap_total": 17178.558349609375,
+          "n10": 2
+        }
+      ],
+      "gap_per_transition": {
+        "min": 5.451446533203125,
+        "median": 11.338603973388672,
+        "max": 28.1065673828125
+      },
+      "n10_median": 1,
+      "effectively_tied": false
+    },
+    "C5": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 0.6794815063476562,
+          "gap_total": 1358.9630126953125,
+          "n10": 15
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 0.420989990234375,
+          "gap_total": 841.97998046875,
+          "n10": 24
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 2.2984161376953125,
+          "gap_total": 4596.832275390625,
+          "n10": 5
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 2.109466552734375,
+          "gap_total": 4218.93310546875,
+          "n10": 5
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 5.882171630859375,
+          "gap_total": 11764.34326171875,
+          "n10": 2
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "runner_up": "HP",
+          "gap_per_transition": 5.4062957763671875,
+          "gap_total": 10812.591552734375,
+          "n10": 2
+        }
+      ],
+      "gap_per_transition": {
+        "min": 0.420989990234375,
+        "median": 2.2039413452148438,
+        "max": 5.882171630859375
+      },
+      "n10_median": 5,
+      "effectively_tied": false,
+      "accepted_nonwinner_gap": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 0.6794815063476562,
+          "gap_total": 1358.9630126953125,
+          "n10": 15
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 0.420989990234375,
+          "gap_total": 841.97998046875,
+          "n10": 24
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 2.2984161376953125,
+          "gap_total": 4596.832275390625,
+          "n10": 5
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 2.109466552734375,
+          "gap_total": 4218.93310546875,
+          "n10": 5
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 5.882171630859375,
+          "gap_total": 11764.34326171875,
+          "n10": 2
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 5.4062957763671875,
+          "gap_total": 10812.591552734375,
+          "n10": 2
+        }
+      ],
+      "strict_label": "HL",
+      "strict_label_gap": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "gap_per_transition": 18.41443634033203,
+          "gap_total": 36828.87268066406,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "gap_per_transition": 15.060020446777344,
+          "gap_total": 30120.040893554688,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "gap_per_transition": 24.47576141357422,
+          "gap_total": 48951.52282714844,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "gap_per_transition": 31.2840576171875,
+          "gap_total": 62568.115234375,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "gap_per_transition": 39.91575622558594,
+          "gap_total": 79831.51245117188,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "gap_per_transition": 18.4381103515625,
+          "gap_total": 36876.220703125,
+          "n10": 1
+        }
+      ]
+    },
+    "C7": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 16.25067901611328,
+          "gap_total": 32501.358032226562,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 16.635902404785156,
+          "gap_total": 33271.80480957031,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 17.267303466796875,
+          "gap_total": 34534.60693359375,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 11.541419982910156,
+          "gap_total": 23082.839965820312,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 15.412788391113281,
+          "gap_total": 30825.576782226562,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HP",
+          "runner_up": "HLP",
+          "gap_per_transition": 17.8731689453125,
+          "gap_total": 35746.337890625,
+          "n10": 1
+        }
+      ],
+      "gap_per_transition": {
+        "min": 11.541419982910156,
+        "median": 16.44329071044922,
+        "max": 17.8731689453125
+      },
+      "n10_median": 1,
+      "effectively_tied": false,
+      "accepted_nonwinner_gap": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 16.25067901611328,
+          "gap_total": 32501.358032226562,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 16.635902404785156,
+          "gap_total": 33271.80480957031,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 17.267303466796875,
+          "gap_total": 34534.60693359375,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 11.541419982910156,
+          "gap_total": 23082.839965820312,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 15.412788391113281,
+          "gap_total": 30825.576782226562,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HP",
+          "best_accepted_nonwinner": "HLP",
+          "gap_per_transition": 17.8731689453125,
+          "gap_total": 35746.337890625,
+          "n10": 1
+        }
+      ],
+      "strict_label": "HLP",
+      "strict_label_gap": [
+        {
+          "seed": 0,
+          "winner": "HP",
+          "gap_per_transition": 16.25067901611328,
+          "gap_total": 32501.358032226562,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HP",
+          "gap_per_transition": 16.635902404785156,
+          "gap_total": 33271.80480957031,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HP",
+          "gap_per_transition": 17.267303466796875,
+          "gap_total": 34534.60693359375,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HP",
+          "gap_per_transition": 11.541419982910156,
+          "gap_total": 23082.839965820312,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HP",
+          "gap_per_transition": 15.412788391113281,
+          "gap_total": 30825.576782226562,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HP",
+          "gap_per_transition": 17.8731689453125,
+          "gap_total": 35746.337890625,
+          "n10": 1
+        }
+      ]
+    },
+    "C12": {
+      "seeds": [
+        {
+          "seed": 0,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 5.7439117431640625,
+          "gap_total": 11487.823486328125,
+          "n10": 2
+        },
+        {
+          "seed": 1,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 11.600486755371094,
+          "gap_total": 23200.973510742188,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 7.6496734619140625,
+          "gap_total": 15299.346923828125,
+          "n10": 2
+        },
+        {
+          "seed": 3,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 5.5287017822265625,
+          "gap_total": 11057.403564453125,
+          "n10": 2
+        },
+        {
+          "seed": 4,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 6.604637145996094,
+          "gap_total": 13209.274291992188,
+          "n10": 2
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "runner_up": "HL",
+          "gap_per_transition": 2.2628021240234375,
+          "gap_total": 4525.604248046875,
+          "n10": 5
+        }
+      ],
+      "gap_per_transition": {
+        "min": 2.2628021240234375,
+        "median": 6.174274444580078,
+        "max": 11.600486755371094
+      },
+      "n10_median": 2,
+      "effectively_tied": false,
+      "accepted_nonwinner_gap": [
+        {
+          "seed": 0,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 25.33721160888672,
+          "gap_total": 50674.42321777344,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 12.545516967773438,
+          "gap_total": 25091.033935546875,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 10.963417053222656,
+          "gap_total": 21926.834106445312,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 12.806488037109375,
+          "gap_total": 25612.97607421875,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 28.908981323242188,
+          "gap_total": 57817.962646484375,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "best_accepted_nonwinner": "HP",
+          "gap_per_transition": 21.143020629882812,
+          "gap_total": 42286.041259765625,
+          "n10": 1
+        }
+      ],
+      "strict_label": "HP",
+      "strict_label_gap": [
+        {
+          "seed": 0,
+          "winner": "HLP",
+          "gap_per_transition": 25.33721160888672,
+          "gap_total": 50674.42321777344,
+          "n10": 1
+        },
+        {
+          "seed": 1,
+          "winner": "HLP",
+          "gap_per_transition": 12.545516967773438,
+          "gap_total": 25091.033935546875,
+          "n10": 1
+        },
+        {
+          "seed": 2,
+          "winner": "HLP",
+          "gap_per_transition": 10.963417053222656,
+          "gap_total": 21926.834106445312,
+          "n10": 1
+        },
+        {
+          "seed": 3,
+          "winner": "HLP",
+          "gap_per_transition": 12.806488037109375,
+          "gap_total": 25612.97607421875,
+          "n10": 1
+        },
+        {
+          "seed": 4,
+          "winner": "HLP",
+          "gap_per_transition": 28.908981323242188,
+          "gap_total": 57817.962646484375,
+          "n10": 1
+        },
+        {
+          "seed": 5,
+          "winner": "HLP",
+          "gap_per_transition": 21.143020629882812,
+          "gap_total": 42286.041259765625,
+          "n10": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Objective: implement batch 1 of Stage 1 in `a08_oll/` exactly per `experiments/E01/spec.md`: world.py, render.py, encoder.py, ledger.py (sec 5.1-5.4, incl. add/release/grow/solve/snapshot_rows/restore_rows, diagonal + exact variance), lens.py (sec 5.5, 5.6 likelihood), library.py (sec 5.9), configs/default.yaml, pyproject.toml (torch CPU, numpy, pyyaml, pytest; uv), and tests T2, T3, T4, T6, T7 (sec 9 G0).
+Reference (port, do not import): `pilots_2026-12-07/env.py`, `pilots_2026-12-07/release2.py`. The pilot has two regions/different physics and imports `audit`/`wmedit` that are not in the repo; the spec world (single domain, patch P) differs, follow the spec. Pilot ledger is float32 and unbatched in G; spec requires float64 G,Y and cached Cholesky.
+Allowed files: `a08_oll/**`, `pyproject.toml`, `uv.lock`. Not allowed: spec, memory files.
+Out of scope (batch 2): audit, arbitrate, planner, evaluate, streams, metrics, baselines, run/sweep/report, tests T1/T5/T8.
+Rules: explicit torch.Generator per named stream, derived from seed; torch.set_num_threads(1); all params from config; do not change any spec value. Spec ambiguity or a failing test: stop and report numbers, do not alter the method (T7 failure = DECISION POINT).
+Acceptance: `cd a08_oll && uv run pytest -q tests/` runs T2,T3,T4,T6,T7; report each test's measured value vs its pass criterion (T3: also det J without log-det; T6: correlation value).
+Report <=20 lines.

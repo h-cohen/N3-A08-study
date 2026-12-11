@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research template
+data/
+experiments/*/runs/
+experiments/.agent_logs/
+wandb/
+*.ckpt
+*.pt
+*.safetensors
+.template_conflicts/

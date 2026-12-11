@@ -1,0 +1,102 @@
+# N3-A08 Stage 1 default configuration (spec section 5).
+# All values below are the spec defaults; do not change them without a new spec.
+
+seed: 0            # per-run seed (tests use a fixed dev seed)
+
+world:
+  g: 0.12
+  sigma_s: 0.005   # ablation A9 uses 0.02
+  flow_amp: 0.06
+  flow: default    # "default" or "symmetric"
+  patch_push: 0.10 # C12 patch_current constant push on x
+
+patch:
+  x: [-1.0, 0.0]
+  y: [0.0, 1.0]
+  u_far_dist: 0.15
+
+render:
+  D: 64
+  Wr_std: 2.5
+  br_std: 0.5
+  lighting_gamma: [0.7, 1.3]
+  lighting_delta_std: 0.3
+  chanperm_frac: 0.3
+  repaint_delta_std: 0.8
+  repaint_sigma_scale: 0.05
+
+encoder:
+  D: 64
+  W_std_scale: 1.5    # W ~ N(0, 1/D) * W_std_scale, i.e. std = W_std_scale/sqrt(D)
+  b1_std: 0.1
+
+ledger:
+  D: 64
+  N_max: 3072
+  N0: 2048
+  k: 16
+  alpha: 1.0e-3
+  source_n: 40000
+  holdout_n: 4000
+  bw_query: 500
+  grow_cap: 256
+  release_weight_threshold: 1.0e-3
+  tau95_q: 0.95
+  kappa_min_q: 0.05
+  familiarity_temp: 0.5   # V1 w(u) = sigmoid((log kappa - log kappa_min) / temp)
+
+lens:
+  D: 64
+  r: 8
+  Q_std: 0.01
+  lambda_theta: 1.0e-4
+  lr: 3.0e-3
+  steps_cold: 300
+  steps_warm: 100
+  det_floor: 1.0e-6
+
+streams:
+  # named torch.Generator seeds, derived from the base ``seed`` as (seed + offset)
+  render_seed_offset: 0        # render_seed = seed
+  encoder_seed_offset: 1000    # encoder_seed = 1000 + seed
+  source_seed_offset: 1000003
+  lens_init_seed_offset: 2000003
+  test_extra_seed_offset: 3000003
+  audit_std_seed_offset: 4000003   # 1,000 held-out source transitions for surprise standardisation
+  stream_seed_offset: 5000003      # deployment stream
+  eval_seed_offset: 6000003        # evaluation episodes (base)
+  oracle_seed_offset: 7000003      # B10 oracle refit data
+  calibration_seed_offset: 8000003 # C11 stationary transitions for h calibration
+  heldout_seed_offset: 9000003     # per-commit held-out raw-MSE transitions
+  # stream protocol (spec 7)
+  T: 2048
+  t_c: 256
+  t_r: 1280
+  eval_start: 192
+  eval_every: 64
+  p_other: 0.3
+
+audit:
+  k: 0.5             # CUSUM drift reference
+  std_n: 1000        # held-out source transitions for mu_s, sd_s
+  calibration_n: 20000   # stationary C11 transitions per seed for h calibration
+
+arbitration:
+  m: 16              # prequential block size
+  delta: 10.0        # commit margin (nats)
+  min_commit: 32     # |B| >= min_commit before a margin commit
+  force_commit: 1024 # |B| at which a commit is forced
+  n_recent_recall: 8 # most recent library entries recalled (plus source)
+  page_refit_every: 4  # page hypotheses refit every 4th block
+
+planner:
+  NC: 64
+  H: 8
+
+eval:
+  n_episodes: 100    # episodes per region set per evaluation point
+  nll_n: 500         # fresh held-out transitions per region for the one-step NLL
+  mse_n: 500         # fresh held-out transitions per region for the committed-lens MSE ratio
+
+oracle:
+  source_n: 40000    # transitions of the current world for the B10 oracle refit

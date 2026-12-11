@@ -1,0 +1,9 @@
+Objective: fix implementation bugs found by independent review, then rerun G0 regressions and T9 once (dev seeds 0-2). Spec `experiments/E01/spec.md` v1.1 binding; this restores it as written, no spec value changes.
+Fixes (a08_oll/):
+1. lens.py (~:71): do NOT detach w(u) in Sigma during the lens fit; spec V1 minimises -mean log N(z'; zhat', Sigma(z)) with Sigma depending on u=Az+b, so gradient must flow through w and kappa. The naive un-detached fit gave NaN on C5 (kappa underflow): compute log kappa with a numerically stable logsumexp over the 16 nearest centres' -d^2/bw (mathematically identical), no clamping that changes values; keep top-k indices constant per step.
+2. ledger.py (~:294): draw centres from SOURCE TRAINING codes only (not the 4,000 held-out codes), per spec 5.4. Keep holdout stats (sigma_d^2, s_d^2, tau95, kappa_min, sigma0) computed on held-out only.
+3. hypotheses.py:71 and t9_attribution.py:86: new_lens(cfg) must take an explicit seeded torch.Generator (determinism, T8).
+4. lens.py:34,137,153: use cfg Q_std and det_floor instead of hard-coded 0.01 and 1e-6.
+Then rerun: pytest T2,T3a,T3b,T3c,T4,T6',T7; T9 (default, and V7 `--selective` only if the C12 gate fails with large unchanged-region leakage). Overwrite results/t9*.{json,md} but keep the previous ones as results/t9_prefix_v1.1a.{json,md} (rename before rerun).
+Allowed files: `a08_oll/**`. Not allowed: spec, memory files. Do not start batch 2. Do not change any hyperparameter, criterion or test threshold; if a test still fails, report numbers (T3a 256-buffer MSE ratio vs 1.05 is expected to remain a spec property per review: 1.14x).
+Report <=40 lines: per-test measured vs criterion, full T9 table (cond x seed x {H0,HL,HP,HLP}: mixed/changed/unchanged NLL), winners per cond vs ground truth, gate verdict, any NaN occurrences.
